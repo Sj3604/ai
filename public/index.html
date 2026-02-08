@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AI News Aggregator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div class="navbar-brand">📰 AI News Aggregator</div>
+      <div style="display: flex; align-items: center; gap: 1rem; color: white;">
+        <span id="userEmail"></span>
+        <button id="logoutBtn" class="btn-logout" onclick="logout()" style="display:none;">🚪 Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Stay Updated With Real-Time News</h1>
+      <p>Powered by AI sentiment analysis</p>
+    </div>
+
+    <div class="controls-section">
+      <div class="control-group">
+        <label for="category">📂 Select Category:</label>
+        <select id="category">
+          <option value="">🌟 Top Headlines</option>
+          <option value="business">💼 Business</option>
+          <option value="entertainment">🎬 Entertainment</option>
+          <option value="health">🏥 Health</option>
+          <option value="science">🔬 Science</option>
+          <option value="sports">⚽ Sports</option>
+          <option value="technology">💻 Technology</option>
+        </select>
+      </div>
+      <button id="refresh" class="btn-primary">🔄 Refresh News</button>
+      <button id="view-favs" class="btn-secondary">❤️ My Favorites</button>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Loading news...</p>
+    </div>
+
+    <div id="articles" class="articles-grid"></div>
+
+    <div id="favorites" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>❤️ My Favorite Articles</h2>
+          <button id="close-favs" class="btn-close">✕</button>
+        </div>
+        <div id="fav-list" class="articles-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
